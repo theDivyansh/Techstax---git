@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Webhook Events</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>🔗 GitHub Webhook Events</h1>
+        <p class="subtitle">Real-time monitoring of repository activities</p>
+      </header>
+
+      <main class="main-content">
+        <div class="status-bar">
+          <span class="status-item">
+            <span class="status-label">Events:</span>
+            <span class="status-value" id="eventCount">0</span>
+          </span>
+          <span class="status-item">
+            <span class="status-label">Last Update:</span>
+            <span class="status-value" id="lastUpdate">--:-- --</span>
+          </span>
+          <span class="status-item" id="connectionStatus">
+            <span class="status-dot connecting"></span>
+            <span class="status-label">Loading...</span>
+          </span>
+        </div>
+
+        <div class="events-container" id="eventsContainer">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading events...</p>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Auto-refreshing every 15 seconds • Last sync:
+          <span id="syncTime">--:-- --</span>
+        </p>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
